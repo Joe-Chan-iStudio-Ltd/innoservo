@@ -4,22 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechBites | Innoservo</title>
-  <!-- Open Source Lightweight CSS Framework -->
+  <!-- Open Source Pico CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .year-heading {
+      color: var(--pico-primary);
+      border-bottom: 2px solid var(--pico-border-color);
+      margin-top: 2rem;
+      padding-bottom: 0.3rem;
+    }
+    .post-card {
+      margin-bottom: 1.5rem;
+    }
+    .post-meta {
+      font-size: 0.85rem;
+      color: var(--pico-muted-color);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--pico-card-background-color);
+      border: 1px solid var(--pico-border-color);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin-right: 0.3rem;
+    }
+  </style>
 </head>
 <body>
+
   <main class="container">
     <hgroup>
-      <p>INNOSERVO</p>
+      <p><strong>INNOSERVO</strong></p>
       <h1>TechBites</h1>
-      <p>Bite-sized notes on systems, databases, and development.</p>
+      <p>Bite-sized notes on systems, databases, and software engineering.</p>
     </hgroup>
 
-    <article>
-      <header>Sep 03, 2026 • Linux / Database</header>
-      <h3>Fixing Podman Database Volume Mount Permissions</h3>
-      <p>Resolving postgresql.conf execution errors after server reboot using SELinux context labeling...</p>
-    </article>
+    <!-- Group all posts automatically by Year -->
+    {% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+    {% for yearGroup in postsByYear %}
+      <h2 class="year-heading">{{ yearGroup.name }}</h2>
+
+      {% for post in yearGroup.items %}
+        <article class="post-card">
+          <header class="post-meta">
+            <span>{{ post.date | date: "%b %d, %Y" }}</span>
+            {% if post.categories.size > 0 %}
+              • 
+              {% for category in post.categories %}
+                <span class="tag">#{{ category }}</span>
+              {% endfor %}
+            {% endif %}
+          </header>
+
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p>{% if post.summary %}{{ post.summary }}{% else %}{{ post.excerpt | strip_html | truncate: 160 }}{% endif %}</p>
+        </article>
+      {% endfor %}
+
+    {% endfor %}
+
   </main>
+
 </body>
 </html>

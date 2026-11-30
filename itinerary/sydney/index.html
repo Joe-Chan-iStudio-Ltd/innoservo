@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sydney 2026 Travel Itinerary • Markdown Reader</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Marked.js (GFM Markdown Parser) & DOMPurify (HTML Sanitizer) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            harbour: {
+              950: '#041E2B',
+              900: '#082F49',
+              800: '#0C4A6E',
+              700: '#0369A1',
+              600: '#0284C7',
+              500: '#0EA5E9',
+              100: '#E0F2FE',
+              50: '#F0F9FF',
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F3EFE6',
+              200: '#E6DEC8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom typography & GFM Markdown rendering styles */
+    body {
+      background-color: #FAF8F5;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar for horizontal day tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Markdown Content Styling */
+    .md-body h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #082F49;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .md-body h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #082F49;
+      margin-top: 0.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #E0F2FE;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .md-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0C4A6E;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .md-body p {
+      margin-bottom: 0.95rem;
+      line-height: 1.68;
+      color: #334155;
+    }
+
+    .md-body ul, .md-body ol {
+      margin-bottom: 1.15rem;
+      padding-left: 1.35rem;
+      color: #334155;
+    }
+
+    .md-body ul {
+      list-style-type: disc;
+    }
+
+    .md-body ol {
+      list-style-type: decimal;
+    }
+
+    .md-body li {
+      margin-bottom: 0.45rem;
+      line-height: 1.62;
+    }
+
+    .md-body li > ul, .md-body li > ol {
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .md-body strong {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .md-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background-color: #F1F5F9;
+      color: #0369A1;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      border: 1px solid #E2E8F0;
+    }
+
+    .md-body blockquote {
+      border-left: 4px solid #0284C7;
+      background-color: #F0F9FF;
+      padding: 0.85rem 1.1rem;
+      margin: 1.1rem 0;
+      border-radius: 0 0.75rem 0.75rem 0;
+      color: #0C4A6E;
+      font-size: 0.95rem;
+    }
+
+    .md-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .md-body hr {
+      border: 0;
+      border-top: 1px solid #E2E8F0;
+      margin: 1.5rem 0;
+    }
+
+    .md-body a {
+      color: #0284C7;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+
+    .md-body a:hover {
+      color: #0369A1;
+    }
+
+    /* Responsive GFM Table Wrapper & Styling */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 0.85rem;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      background: #FFFFFF;
+    }
+
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .md-body thead {
+      background-color: #082F49;
+      color: #FFFFFF;
+    }
+
+    .md-body th {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .md-body td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .md-body tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    .md-body tbody tr:hover {
+      background-color: #F0F9FF;
+    }
+
+    /* Print Styling */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .page-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Banner -->
+  <header class="bg-gradient-to-r from-harbour-950 via-harbour-900 to-harbour-800 text-white shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-300">
+            <span>Dec 2 – Dec 8, 2026</span>
+            <span>•</span>
+            <span id="sourceBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-sky-200">
+              Loading source...
+            </span>
+          </div>
+          <h1 id="docMainTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+            Sydney Coastal &amp; Harbour Itinerary
+          </h1>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="mdFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white transition">
+            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>Load README.md</span>
+          </label>
+          <input id="mdFileInput" type="file" accept=".md,.markdown,.txt" class="hidden" />
+
+          <button id="toggleEditorBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white transition">
+            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            <span>Edit / Export MD</span>
+          </button>
+
+          <button id="toggleFullViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs sm:text-sm font-semibold text-harbour-950 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span id="viewModeLabel">All Days View</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Day Selector Navigation Bar -->
+    <nav aria-label="Itinerary Days" class="bg-harbour-950/70 backdrop-blur border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6">
+        <div id="dayTabsContainer" class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar">
+          <!-- Day buttons injected dynamically -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-harbour-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-sky-400/30 flex items-center gap-2 transition-all">
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- Collapsible Markdown Editor & Export Drawer -->
+  <section id="editorDrawer" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-harbour-900">Markdown Source (`README.md`)</h2>
+          <p class="text-xs text-slate-500">Edit your Markdown below to preview live, or download/copy it as <code class="text-sky-700">README.md</code> in the same folder as this HTML file.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
+            Copy Markdown
+          </button>
+          <button id="downloadMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-harbour-700 hover:bg-harbour-800 text-xs font-semibold text-white transition">
+            Download README.md
+          </button>
+          <button id="resetMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 border border-amber-200 transition">
+            Reset Default
+          </button>
+        </div>
+      </div>
+      <textarea id="mdEditorTextarea" rows="12" class="w-full font-mono text-xs sm:text-sm p-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800 leading-relaxed"></textarea>
+    </div>
+  </section>
+
+  <!-- Main Single-Page Day Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Top Quick Meta Strip (visible on single-page view) -->
+    <div id="singleDayHeaderStrip" class="flex items-center justify-between gap-2 mb-4 no-print">
+      <span id="pageCounterBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-harbour-900">
+        Page 1 of 7
+      </span>
+      <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-harbour-800 hover:border-slate-300 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+        </svg>
+        <span>Print Page</span>
+      </button>
+    </div>
+
+    <!-- Rendered Markdown Card(s) -->
+    <article id="itineraryContentArea" class="space-y-6">
+      <!-- Dynamic single-day or full-itinerary cards rendered here -->
+    </article>
+
+    <!-- Bottom Previous / Next Day Pagination Controls -->
+    <div id="bottomPagination" class="mt-6 pt-4 flex items-center justify-between gap-3 no-print">
+      <button id="prevDayBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 hover:bg-sky-50 text-sm font-semibold text-harbour-900 shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span id="prevDayLabel">Previous</span>
+      </button>
+
+      <span class="hidden sm:inline text-xs text-slate-400">
+        Tip: Use ← / → arrow keys or swipe left/right to switch days
+      </span>
+
+      <button id="nextDayBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-harbour-800 hover:bg-harbour-700 text-sm font-semibold text-white shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+        <span id="nextDayLabel">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white/70 py-4 px-4 text-center text-xs text-slate-500 no-print">
+    Reads <code class="text-slate-700">README.md</code> automatically via <code class="text-slate-700">marked.js</code> • Base: Nomads Sydney, 477 Kent St (Town Hall Station)
+  </footer>
+
+  <script>
+    /**
+     * Built-in default README.md content containing the finalized 6-day Sydney itinerary.
+     * Used automatically if ./README.md is not present on the server or opened directly via file://.
+     */
+    const DEFAULT_README_MD = ``;
+
+    // Application State
+    let rawMarkdown = DEFAULT_README_MD;
+    let parsedSections = []; // [{ id, shortLabel, title, html }]
+    let currentIndex = 0;
+    let isFullView = false;
+
+    // DOM Elements
+    const sourceBadge = document.getElementById('sourceBadge');
+    const docMainTitle = document.getElementById('docMainTitle');
+    const dayTabsContainer = document.getElementById('dayTabsContainer');
+    const itineraryContentArea = document.getElementById('itineraryContentArea');
+    const singleDayHeaderStrip = document.getElementById('singleDayHeaderStrip');
+    const pageCounterBadge = document.getElementById('pageCounterBadge');
+    const bottomPagination = document.getElementById('bottomPagination');
+    const prevDayBtn = document.getElementById('prevDayBtn');
+    const nextDayBtn = document.getElementById('nextDayBtn');
+    const prevDayLabel = document.getElementById('prevDayLabel');
+    const nextDayLabel = document.getElementById('nextDayLabel');
+    const toggleFullViewBtn = document.getElementById('toggleFullViewBtn');
+    const viewModeLabel = document.getElementById('viewModeLabel');
+    const toggleEditorBtn = document.getElementById('toggleEditorBtn');
+    const editorDrawer = document.getElementById('editorDrawer');
+    const mdEditorTextarea = document.getElementById('mdEditorTextarea');
+    const mdFileInput = document.getElementById('mdFileInput');
+    const copyMdBtn = document.getElementById('copyMdBtn');
+    const downloadMdBtn = document.getElementById('downloadMdBtn');
+    const resetMdBtn = document.getElementById('resetMdBtn');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Configure Marked.js with GitHub Flavored Markdown
+    marked.setOptions({
+      gfm: true,
+      breaks: false
+    });
+
+    /**
+     * Show brief toast feedback message
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Wrap rendered tables inside a horizontal scroll container for mobile screens
+     */
+    function renderMarkdownToSafeHtml(mdString) {
+      const rawHtml = marked.parse(mdString);
+      const cleanHtml = DOMPurify.sanitize(rawHtml);
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = cleanHtml;
+
+      tempDiv.querySelectorAll('table').forEach(table => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+
+      return tempDiv.innerHTML;
+    }
+
+    /**
+     * Derive a concise tab label from a Markdown ## heading
+     * e.g., "Day 1: Thu, Dec 3 — Arrival..." -> "Day 1 • Dec 3"
+     */
+    function buildShortTabLabel(headingText, index) {
+      const dayMatch = headingText.match(/^(Day\s*\d+)\s*[:\-–—]?\s*([A-Za-z]+,?\s*[A-Za-z]+\s*\d+)?/i);
+      if (dayMatch) {
+        const dayPart = dayMatch[1].replace(/\s+/, ' ');
+        const datePart = dayMatch[2] ? dayMatch[2].replace(/^[A-Za-z]+,\s*/, '') : '';
+        return datePart ? `${dayPart} (${datePart})` : dayPart;
+      }
+      if (/overview|essential|info|summary/i.test(headingText)) {
+        return 'Overview';
+      }
+      return headingText.length > 18 ? headingText.slice(0, 17) + '…' : headingText;
+    }
+
+    /**
+     * Split Markdown document by level-2 headings (`## `) into single-page sections
+     */
+    function parseMarkdownIntoPages(mdText) {
+      const lines = mdText.split(/\r?\n/);
+      let extractedDocTitle = 'Sydney 2026 Travel Itinerary';
+      const sections = [];
+      let currentTitle = null;
+      let currentBuffer = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        // Capture top-level H1 title if present before the first H2
+        if (line.startsWith('# ') && sections.length === 0 && currentTitle === null) {
+          extractedDocTitle = line.replace(/^#\s+/, '').trim();
+          continue;
+        }
+
+        // Split into a new page at every `## ` heading
+        if (line.startsWith('## ')) {
+          if (currentTitle !== null) {
+            sections.push({
+              title: currentTitle,
+              markdown: `## ${currentTitle}\n\n${currentBuffer.join('\n').trim()}`
+            });
+          } else if (currentBuffer.join('').trim().length > 0) {
+            sections.push({
+              title: 'Trip Overview',
+              markdown: currentBuffer.join('\n').trim()
+            });
+          }
+          currentTitle = line.replace(/^##\s+/, '').trim();
+          currentBuffer = [];
+        } else {
+          currentBuffer.push(line);
+        }
+      }
+
+      // Push final section
+      if (currentTitle !== null) {
+        sections.push({
+          title: currentTitle,
+          markdown: `## ${currentTitle}\n\n${currentBuffer.join('\n').trim()}`
+        });
+      } else if (currentBuffer.join('').trim().length > 0) {
+        sections.push({
+          title: extractedDocTitle,
+          markdown: currentBuffer.join('\n').trim()
+        });
+      }
+
+      docMainTitle.textContent = extractedDocTitle;
+
+      parsedSections = sections.map((sec, idx) => ({
+        id: `page-${idx}`,
+        index: idx,
+        shortLabel: buildShortTabLabel(sec.title, idx),
+        title: sec.title,
+        html: renderMarkdownToSafeHtml(sec.markdown)
+      }));
+
+      if (currentIndex >= parsedSections.length) {
+        currentIndex = 0;
+      }
+    }
+
+    /**
+     * Render top day tabs and active page content
+     */
+    function renderUI() {
+      // 1. Render Day Tabs
+      dayTabsContainer.innerHTML = '';
+      parsedSections.forEach((sec, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = !isFullView && idx === currentIndex;
+
+        btn.className = isActive
+          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-400 text-harbour-950 shadow-sm transition'
+          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-sky-100/80 hover:text-white hover:bg-white/10 transition';
+
+        btn.textContent = sec.shortLabel;
+        btn.title = sec.title;
+        btn.addEventListener('click', () => {
+          isFullView = false;
+          currentIndex = idx;
+          renderUI();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        dayTabsContainer.appendChild(btn);
+      });
+
+      // 2. Render Main Content
+      if (parsedSections.length === 0) {
+        itineraryContentArea.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+            No Markdown sections found. Add headings starting with <code>## Day 1</code> to create pages.
+          </div>
+        `;
+        return;
+      }
+
+      if (isFullView) {
+        viewModeLabel.textContent = 'Single Day View';
+        singleDayHeaderStrip.classList.add('hidden');
+        bottomPagination.classList.add('hidden');
+
+        itineraryContentArea.innerHTML = parsedSections.map(sec => `
+          <section class="page-card bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8 md-body">
+            ${sec.html}
+          </section>
+        `).join('');
+      } else {
+        viewModeLabel.textContent = 'All Days View';
+        singleDayHeaderStrip.classList.remove('hidden');
+        bottomPagination.classList.remove('hidden');
+
+        const activeSection = parsedSections[currentIndex];
+        pageCounterBadge.textContent = `Page ${currentIndex + 1} of ${parsedSections.length} • ${activeSection.shortLabel}`;
+
+        itineraryContentArea.innerHTML = `
+          <section class="page-card bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8 md-body">
+            ${activeSection.html}
+          </section>
+        `;
+
+        // Update Previous / Next Buttons
+        prevDayBtn.disabled = currentIndex === 0;
+        nextDayBtn.disabled = currentIndex === parsedSections.length - 1;
+
+        prevDayLabel.textContent = currentIndex > 0
+          ? parsedSections[currentIndex - 1].shortLabel
+          : 'Start';
+
+        nextDayLabel.textContent = currentIndex < parsedSections.length - 1
+          ? parsedSections[currentIndex + 1].shortLabel
+          : 'End';
+      }
+    }
+
+    /**
+     * Load new Markdown string, update editor & re-render
+     */
+    function applyMarkdown(mdContent, sourceLabel) {
+      rawMarkdown = mdContent;
+      mdEditorTextarea.value = mdContent;
+      if (sourceLabel) {
+        sourceBadge.textContent = sourceLabel;
+      }
+      parseMarkdownIntoPages(rawMarkdown);
+      renderUI();
+    }
+
+    /**
+     * Attempt to fetch ./README.md automatically; fallback gracefully to built-in itinerary
+     */
+    async function initItinerary() {
+      try {
+        // Attempt fetching README.md from the same directory (works on HTTP/HTTPS/GitHub Pages/Live Server)
+        if (window.location.protocol !== 'file:') {
+          const response = await fetch('./README.md', { cache: 'no-store' });
+          if (response.ok) {
+            const fetchedText = await response.text();
+            if (fetchedText && fetchedText.trim().length > 0) {
+              applyMarkdown(fetchedText, 'Loaded: ./README.md');
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback silently to embedded README.md
+      }
+
+      applyMarkdown(DEFAULT_README_MD, 'Built-in README.md');
+    }
+
+    // Event Listeners: Pagination
+    prevDayBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    nextDayBtn.addEventListener('click', () => {
+      if (currentIndex < parsedSections.length - 1) {
+        currentIndex++;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Event Listener: Toggle Single-Page vs All-Days View
+    toggleFullViewBtn.addEventListener('click', () => {
+      isFullView = !isFullView;
+      renderUI();
+    });
+
+    // Event Listener: Toggle Markdown Editor Drawer
+    toggleEditorBtn.addEventListener('click', () => {
+      editorDrawer.classList.toggle('hidden');
+    });
+
+    // Event Listener: Live Markdown Editing
+    mdEditorTextarea.addEventListener('input', (e) => {
+      applyMarkdown(e.target.value, 'Edited in Browser');
+    });
+
+    // Event Listener: Upload local README.md file
+    mdFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        applyMarkdown(event.target.result, `File: ${file.name}`);
+        currentIndex = 0;
+        isFullView = false;
+        renderUI();
+        showToast(`Loaded "${file.name}" successfully`);
+      };
+      reader.readAsText(file);
+    });
+
+    // Event Listener: Copy Markdown to Clipboard (using execCommand for broad iFrame compatibility)
+    copyMdBtn.addEventListener('click', () => {
+      mdEditorTextarea.select();
+      mdEditorTextarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('README.md copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically—please copy from the text box.');
+      }
+    });
+
+    // Event Listener: Download README.md file
+    downloadMdBtn.addEventListener('click', () => {
+      const blob = new Blob([mdEditorTextarea.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'README.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded README.md');
+    });
+
+    // Event Listener: Reset to Default Itinerary
+    resetMdBtn.addEventListener('click', () => {
+      applyMarkdown(DEFAULT_README_MD, 'Built-in README.md');
+      showToast('Reset to default Sydney 2026 itinerary');
+    });
+
+    // Keyboard Left/Right Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (isFullView || document.activeElement === mdEditorTextarea) return;
+      if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        currentIndex--;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.key === 'ArrowRight' && currentIndex < parsedSections.length - 1) {
+        currentIndex++;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Touch Swipe Navigation for Mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isFullView) return;
+      // Ignore swipes inside horizontally scrollable tables or nav bars
+      if (e.target.closest('.table-wrapper') || e.target.closest('nav') || e.target.closest('textarea')) {
+        return;
+      }
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+      if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        if (deltaX < 0 && currentIndex < parsedSections.length - 1) {
+          currentIndex++;
+          renderUI();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (deltaX > 0 && currentIndex > 0) {
+          currentIndex--;
+          renderUI();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }, { passive: true });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initItinerary);
+  </script>
+</body>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2ad49d3d854948c5bbe8df3bcf2420b6"}'></script>
+</html>

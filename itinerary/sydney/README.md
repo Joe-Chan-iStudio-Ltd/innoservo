@@ -29,15 +29,15 @@
 | **La Perouse → Kent St / CBD** | **Bus B390X + Bus B373** | **$3.14** | Change at **Belmore Rd before Alison Rd** (Randwick). |
 | **Central → Blackheath / Katoomba** | **Blue Mountains Line (BMT)** | **$9.65 cap (Sun)** | ~2h 10m scenic mountain train; capped under Sunday Opal limit. |
 
-### Naturist & Coastal Beach Guide
+### Coastal Beach Guide
 
-| Beach | Naturist Status | Crowd & Atmosphere | Walkability & Notes |
-| :--- | :--- | :--- | :--- |
-| **Cobblers Beach (Mosman)** | Official clothing-optional | **Top choice.** Social, friendly, mixed crowd of couples, solo visitors, and locals; busier on weekends. | **1.2 km (15–20 min)** bush trail to Obelisk Beach. |
-| **Obelisk Beach (Mosman)** | Official clothing-optional | Scenic, sheltered harbour cove; quieter and skewed toward solo male visitors. | Connected directly to Cobblers via Middle Head trails. |
-| **Lady Bay Beach (Watsons Bay)** | Official clothing-optional | Busy harbour beach with city views, though heavily frequented by solo male sunbathers. | **1.5 km (20 min)** coastal walk from Watsons Bay Wharf. |
-| **Little Congwong Beach (La Perouse)** | Unofficial clothing-optional | Secluded, calm Botany Bay cove popular with mixed naturist swimmers and couples. | **300 m walk** past Congwong Beach & Bare Island. |
-| **Bondi Beach** | **Clothed only** *(topless sunbathing common)* | Iconic, high-energy surf beach with huge crowds and coastal cafes. | Start of the **Bondi to Coogee (6 km)** clifftop walk. |
+| Beach | Crowd & Atmosphere | Walkability & Notes |
+| :--- | :--- | :--- |
+| **Cobblers Beach (Mosman)** | **Top choice.** Social, friendly, mixed crowd of couples, solo visitors, and locals; busier on weekends. | **1.2 km (15–20 min)** bush trail to Obelisk Beach. |
+| **Obelisk Beach (Mosman)** | Scenic, sheltered harbour cove; quieter and skewed toward solo male visitors. | Connected directly to Cobblers via Middle Head trails. |
+| **Lady Bay Beach (Watsons Bay)** | Busy harbour beach with city views, though heavily frequented by solo male sunbathers. | **1.5 km (20 min)** coastal walk from Watsons Bay Wharf. |
+| **Little Congwong Beach (La Perouse)** | Secluded, calm Botany Bay cove popular with swimmers. | **300 m walk** past Congwong Beach & Bare Island. |
+| **Bondi Beach** | Iconic, high-energy surf beach with huge crowds and coastal cafes. | Start of the **Bondi to Coogee (6 km)** clifftop walk. |
 
 ---
 
@@ -52,7 +52,7 @@
    * **Weekday F9 Departures (Circular Quay Wharf #2):** `11:45`, `12:15`, `12:45`, **`13:15`**, **`13:45`**, `14:15`, `14:45`, `15:15`, `15:45`
    * **Weekday F9 Arrivals (Watsons Bay Wharf):** `11:38`, `12:08`, `12:38`, `13:08`, **`13:38`**, **`14:08`**, `14:38`, `15:08`, `15:38`, `16:08`
    * **Timetable PDF:** [Transport NSW F9 Watsons Bay Timetable](https://transportnsw.info/documents/timetables/93-F9-Watsons-Bay-20260919.pdf)
-4. **02:00 PM — Coastal Walk to Lady Bay Beach:** Walk **1.5 km (20 mins)** north through **Camp Cove** (clothed) and along the South Head Heritage Trail to **Lady Bay Beach** (clothing-optional).
+4. **02:00 PM — Coastal Walk to Lady Bay Beach:** Walk **1.5 km (20 mins)** north through **Camp Cove** and along the South Head Heritage Trail to **Lady Bay Beach**.
 5. **04:30 PM — Hornby Lighthouse & Seafood Dinner:** Continue **800 m** to **Hornby Lighthouse** for dramatic Pacific Ocean cliff views, then grab fish and chips or seafood at **Doyles on the Beach** or **Watsons Bay Boutique Hotel** beer garden.
 6. **Evening — Return to CBD via Bus B324 (AUD $3.14):** Catch **Bus B324** from Watsons Bay directly back to **Circular Quay / Town Hall** (~35–40 mins) and check into Nomads Sydney.
    * **Bus Route Info:** [Transport NSW Route 324 Details](https://transportnsw.info/routes/details/sydney-buses-network/324/30324)
@@ -68,8 +68,8 @@
 2. **08:15 AM – 11:15 AM — Manly Scenic Walkway (10.0 km):** Hike the harbourside trail from Manly Wharf past **Fairlight**, **Forty Baskets Beach**, **Reef Beach**, **Dobroyd Head**, and **Clontarf Reserve** to **Spit Bridge**.
    * *Bridge Opening Note:* Spit Bridge opens for tall vessels around `10:15 AM`, `11:15 AM`, `1:15 PM`, and `2:15 PM` on weekdays (~10–15 min pedestrian wait).
 3. **11:30 AM – 12:30 PM — Spit Bridge to Middle Head (3.5 km):** Cross Spit Bridge and follow the Harbourview / Parriwi Park trails uphill into Mosman toward **Middle Head Road** *(keep offline maps handy for residential street connectors)*, then descend the bush track to **Cobblers Beach**.
-4. **12:30 PM – 04:00 PM — Cobblers & Obelisk Beach:** Swim and sunbathe at **Cobblers Beach** (lively, mixed naturist crowd), then walk the **1.2 km (15–20 min) Middle Head bush trail** over to **Obelisk Beach**.
-5. **04:15 PM — Post-Swim Walk to Balmoral Beach (2.5 km):** Walk downhill to **Balmoral Beach** (clothed) for cold drinks and dinner at **The Boathouse**, then take **Bus 114** to **Neutral Bay Wharf** and the **F5 Ferry** back to Circular Quay *(capped at AUD $9.65 total for the day)*.
+4. **12:30 PM – 04:00 PM — Cobblers & Obelisk Beach:** Swim and sunbathe at **Cobblers Beach** (lively crowd), then walk the **1.2 km (15–20 min) Middle Head bush trail** over to **Obelisk Beach**.
+5. **04:15 PM — Post-Swim Walk to Balmoral Beach (2.5 km):** Walk downhill to **Balmoral Beach** for cold drinks and dinner at **The Boathouse**, then take **Bus 114** to **Neutral Bay Wharf** and the **F5 Ferry** back to Circular Quay *(capped at AUD $9.65 total for the day)*.
 
 ### Water Supply & Resupply Checkpoints (Carry 1.5–2L Minimum)
 
@@ -90,14 +90,14 @@
 
 ### Morning: Bondi to Coogee Coastal Walk (6.0 km)
 1. **08:30 AM — Bus B333 to Bondi Beach (AUD $3.14, ~34 mins):** Walk from Kent Street to your nearest CBD stop (e.g., Elizabeth St / Hyde Park or Circular Quay) and catch **Bus B333** directly to **Bondi Beach**.
-2. **09:15 AM — Bondi Beach & Icebergs:** Stroll along Bondi Beach (clothed/topless) and see **Bondi Icebergs Pool** at the southern headland.
+2. **09:15 AM — Bondi Beach & Icebergs:** Stroll along Bondi Beach and see **Bondi Icebergs Pool** at the southern headland.
 3. **09:45 AM – 12:00 PM — 6 km Clifftop Coastal Walk:** Follow the paved clifftop trail south past **Tamarama Beach**, **Bronte Beach** *(great cafe stop)*, **Clovelly Beach**, and **Gordon's Bay** to **Coogee Beach**.
    * *Why take the bus after Coogee?* Between Maroubra and La Perouse, there is no coastal trail—only busy suburban roads with little shade—so taking the bus saves energy for swimming.
 
 ### Afternoon: Bus to La Perouse & Little Congwong Beach
 1. **12:30 PM — Bus B370 + Bus B390X (AUD $3.14 total):** From Coogee Beach, catch **Bus B370** to **Belmore Rd before Alison Rd** (Randwick), then transfer across to **Bus B390X** straight to **La Perouse Terminus**.
-2. **01:30 PM — Little Congwong Beach:** Walk 5 minutes down the coastal bush track past **Congwong Beach** to **Little Congwong Beach** for a relaxed clothing-optional swim in calm Botany Bay waters.
-3. **04:30 PM — Bare Island & Return via Bus B390X + Bus B373 (AUD $3.14 total):** Walk across the historic wooden footbridge to **Bare Island Fort** (clothed) for sunset views, then take **Bus B390X** to **Belmore Rd before Alison Rd** and transfer to **Bus B373** back to the CBD / Kent Street.
+2. **01:30 PM — Little Congwong Beach:** Walk 5 minutes down the coastal bush track past **Congwong Beach** to **Little Congwong Beach** for swim in calm Botany Bay waters.
+3. **04:30 PM — Bare Island & Return via Bus B390X + Bus B373 (AUD $3.14 total):** Walk across the historic wooden footbridge to **Bare Island Fort** for sunset views, then take **Bus B390X** to **Belmore Rd before Alison Rd** and transfer to **Bus B373** back to the CBD / Kent Street.
 
 ---
 

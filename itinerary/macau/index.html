@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macau 2-Day Getaway • Markdown Itinerary Viewer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Marked.js (GFM Markdown Parser) & DOMPurify (HTML Sanitizer) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            harbour: {
+              950: '#041E2B',
+              900: '#082F49',
+              800: '#0C4A6E',
+              700: '#0369A1',
+              600: '#0284C7',
+              500: '#0EA5E9',
+              100: '#E0F2FE',
+              50: '#F0F9FF',
+            },
+            macau: {
+              gold: '#D97706',
+              amber: '#F59E0B',
+              teal: '#0F766E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar for horizontal day tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Rendered Markdown Typography & Layout */
+    .md-body h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #082F49;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .md-body h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #082F49;
+      margin-top: 0.15rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #E0F2FE;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .md-body h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0C4A6E;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .md-body p {
+      margin-bottom: 0.9rem;
+      line-height: 1.66;
+      color: #334155;
+    }
+
+    .md-body ul, .md-body ol {
+      margin-bottom: 1.1rem;
+      padding-left: 1.35rem;
+      color: #334155;
+    }
+
+    .md-body ul {
+      list-style-type: disc;
+    }
+
+    .md-body ol {
+      list-style-type: decimal;
+    }
+
+    .md-body li {
+      margin-bottom: 0.5rem;
+      line-height: 1.62;
+    }
+
+    .md-body li > ul, .md-body li > ol {
+      margin-top: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .md-body strong {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .md-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background-color: #F1F5F9;
+      color: #0369A1;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      border: 1px solid #E2E8F0;
+    }
+
+    .md-body blockquote {
+      border-left: 4px solid #0F766E;
+      background-color: #F0FDFA;
+      padding: 0.85rem 1.1rem;
+      margin: 1.1rem 0;
+      border-radius: 0 0.75rem 0.75rem 0;
+      color: #115E59;
+      font-size: 0.95rem;
+    }
+
+    .md-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .md-body hr {
+      border: 0;
+      border-top: 1px solid #E2E8F0;
+      margin: 1.5rem 0;
+    }
+
+    .md-body a {
+      color: #0284C7;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+
+    .md-body a:hover {
+      color: #0369A1;
+    }
+
+    /* Responsive GFM Table Wrapper */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 0.85rem;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      background: #FFFFFF;
+    }
+
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .md-body thead {
+      background-color: #082F49;
+      color: #FFFFFF;
+    }
+
+    .md-body th {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .md-body td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .md-body tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    .md-body tbody tr:hover {
+      background-color: #F0F9FF;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .page-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Banner -->
+  <header class="bg-gradient-to-r from-harbour-950 via-teal-900 to-harbour-900 text-white shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-200">
+            <span>Dec 20 – Dec 21, 2026</span>
+            <span>•</span>
+            <span id="sourceBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-amber-200">
+              Loading source...
+            </span>
+          </div>
+          <h1 id="docMainTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+            Macau 2-Day Getaway (Dec 20 – Dec 21, 2026)
+          </h1>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="mdFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white transition">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>Load README.md</span>
+          </label>
+          <input id="mdFileInput" type="file" accept=".md,.markdown,.txt" class="hidden" />
+
+          <button id="toggleEditorBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white transition">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            <span>Edit / Export MD</span>
+          </button>
+
+          <button id="toggleFullViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-xs sm:text-sm font-semibold text-harbour-950 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span id="viewModeLabel">All Days View</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Day Selector Navigation Bar -->
+    <nav aria-label="Itinerary Days" class="bg-harbour-950/75 backdrop-blur border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6">
+        <div id="dayTabsContainer" class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar">
+          <!-- Day tabs injected dynamically -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-harbour-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-teal-400/30 flex items-center gap-2 transition-all">
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- Collapsible Markdown Editor & Export Drawer -->
+  <section id="editorDrawer" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-harbour-900">Markdown Source (<code>README.md</code>)</h2>
+          <p class="text-xs text-slate-500">Edit your Markdown below to preview live, or download/copy it as <code class="text-sky-700">README.md</code> in the same folder as this HTML file.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
+            Copy Markdown
+          </button>
+          <button id="downloadMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-xs font-semibold text-white transition">
+            Download README.md
+          </button>
+          <button id="resetMdBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 border border-amber-200 transition">
+            Reset Default
+          </button>
+        </div>
+      </div>
+      <textarea id="mdEditorTextarea" rows="12" class="w-full font-mono text-xs sm:text-sm p-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-800 leading-relaxed"></textarea>
+    </div>
+  </section>
+
+  <!-- Main Single-Page Day Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Top Quick Meta Strip -->
+    <div id="singleDayHeaderStrip" class="flex items-center justify-between gap-2 mb-4 no-print">
+      <span id="pageCounterBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-900">
+        Page 1 of 3
+      </span>
+      <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-harbour-800 hover:border-slate-300 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+        </svg>
+        <span>Print Page</span>
+      </button>
+    </div>
+
+    <!-- Rendered Markdown Card(s) -->
+    <article id="itineraryContentArea" class="space-y-6">
+      <!-- Dynamic single-day or full-itinerary cards rendered here -->
+    </article>
+
+    <!-- Bottom Previous / Next Day Pagination Controls -->
+    <div id="bottomPagination" class="mt-6 pt-4 flex items-center justify-between gap-3 no-print">
+      <button id="prevDayBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-teal-400 hover:bg-teal-50 text-sm font-semibold text-harbour-900 shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span id="prevDayLabel">Previous</span>
+      </button>
+
+      <span class="hidden sm:inline text-xs text-slate-400">
+        Tip: Use ← / → arrow keys or swipe left/right to switch days
+      </span>
+
+      <button id="nextDayBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-800 hover:bg-teal-700 text-sm font-semibold text-white shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+        <span id="nextDayLabel">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white/70 py-4 px-4 text-center text-xs text-slate-500 no-print">
+    Reads <code class="text-slate-700">README.md</code> automatically via <code class="text-slate-700">marked.js</code> • Base: Grand Coloane Resort, 1918 Estrada de Hac Sá
+  </footer>
+
+  <script>
+    /**
+     * Built-in default README.md content containing the complete 2-day Macau itinerary.
+     * Used automatically if ./README.md is not found on the server or when opened directly via file://.
+     */
+    const DEFAULT_README_MD = `# Macau 2-Day Getaway (Dec 20 – Dec 21, 2026)
+
+## Trip Overview & Essentials
+* **Outbound:** Sunday, Dec 20, 2026 • \`09:00\` HKG (Sheung Wan) → Macau Outer Harbour Ferry Terminal via **TurboJET** (~1 hr)
+* **Stay:** **Grand Coloane Resort** (1918 Estrada de Hac Sá, Coloane) — Check-in Sun Dec 20, Check-out Mon Dec 21 \`10:00\`
+* **Return:** Monday, Dec 21, 2026 • \`17:00\` Cross-border bus back to Hong Kong via **Hong Kong–Zhuhai–Macau Bridge (HZMB)**
+* **Transport Tip:** Use **Macau Pass** or carry small MOP/HKD cash (HKD 1:1 accepted everywhere in Macau) for public buses (MOP $6/ride). Free resort shuttle buses connect major ferry terminals and Lisboa properties.
+
+| Segment | Mode | Time / Duration | Cost / Notes |
+| :--- | :--- | :--- | :--- |
+| **HK → Macau Outer Harbour** | TurboJET Ferry | \`09:00\` (~60 min) | Arrive ~10:00; clear immigration |
+| **Outer Ferry → Grand Lisboa Palace** | Free Shuttle Bus | \`10:30\` (~15–20 min) | Board at ferry terminal shuttle bay |
+| **Grand Lisboa Palace → Rua do Cunha** | Walk / Bus / Taxi | \`~15:00\` (~15 min) | Bus 25B/26A or quick taxi/walk via Cotai |
+| **Rua do Cunha → Grand Coloane Resort** | Public Bus (\`15\`, \`21A\`, \`26A\`) | \`18:00\` (~25–30 min) | MOP $6; exit at Hac Sá Beach / Grand Coloane |
+| **Grand Coloane → Grand Lisboa Palace** | Resort Shuttle Bus | \`10:45\` (~15 min) | Reserve/confirm seat at front desk |
+| **Grand Lisboa Palace → Grand Lisboa** | Inter-property Shuttle | \`11:00\` (~20 min) | Drops right in Macau Peninsula center |
+| **Macau → Hong Kong** | Cross-border Bus (HZMB) | \`17:00\` (~90–120 min) | Allow 30–40 min before departure for HZMB port |
+
+---
+
+## Day 1: Sun, Dec 20 — Cotai Buffet, Rua do Cunha & Coloane Resort
+
+> **Day Theme:** Smooth ferry arrival, lavish lunch buffet at Grand Lisboa Palace, Taipa Village street food shopping for dinner/breakfast, and a relaxing evening at Grand Coloane Resort.
+
+### Schedule
+1. **09:00 — HKG to Macau by TurboJET:** Depart Hong Kong–Macau Ferry Terminal (Sheung Wan) for **Macau Outer Harbour Ferry Terminal** (~1 hr).
+2. **10:30 — Free Shuttle Bus to Grand Lisboa Palace:** Head to the coach/shuttle bay outside arrival and take the complimentary shuttle to **Grand Lisboa Palace Resort Macau** (Cotai). Drop day bags if needed or explore the resort gardens (*Jardim Secreto*).
+3. **12:00 — Lunch at The Grand Buffet (3/F, Grand Lisboa Palace):** Enjoy a long, relaxed international buffet lunch featuring seafood, dim sum, grilled meats, and desserts.
+4. **15:00 — Sightseeing at Rua do Cunha (Taipa Village):** Explore Macau's famous pedestrian food street and pick up dinner & breakfast items to bring to the resort:
+   * **Savory / Dinner picks:** Portuguese egg tarts (*Lord Stow's* or *Andrew's*), pork chop bun (*Tai Lei Loi Kei*), serrated sawdust pudding (*Serradura*), beef offal, or Portuguese baked goods.
+   * **Breakfast picks:** Fresh bakery buns, almond cookies (*Koi Kei* / *Pastelaria Fong Kei*), and snacks/drinks.
+5. **18:00 — Bus to Grand Coloane Resort & Check-in:** Take a public bus (e.g., **15**, **21A**, or **26A** from Taipa Village area toward Hac Sá) to **Grand Coloane Resort**. Check in, unwind by the balcony/beach air, and enjoy your Taipa Village dinner.
+
+---
+
+## Day 2: Mon, Dec 21 — Resort Morning, Historic Peninsula & Return via HZMB
+
+> **Day Theme:** Early morning workout & swim at Grand Coloane, shuttle into downtown Macau Peninsula, heritage sightseeing near Grand Lisboa, and 17:00 return to Hong Kong via the HZMB bridge.
+
+### Schedule
+1. **06:00 — Gym & Swim at Hotel Health Club:** Early morning workout and swim at Grand Coloane Resort's health club before breakfast.
+2. **10:00 — Check-out:** Complete check-out at Grand Coloane Resort.
+3. **10:45 — Shuttle Bus to Grand Lisboa Palace:** Take the resort shuttle back to **Grand Lisboa Palace Hotel**.
+4. **11:00 — Shuttle Bus to Grand Lisboa Hotel:** Transfer to the **Grand Lisboa Hotel** shuttle into central Macau Peninsula.
+5. **12:00 – 16:00 — Macau Peninsula Sightseeing (Walkable from Grand Lisboa):**
+   * **Senado Square (Largo do Senado)** *(~8 min walk)*: Iconic black-and-white wave-patterned mosaic square lined with pastel neo-classical buildings.
+   * **St. Dominic's Church:** Bright yellow baroque church just off Senado Square (free entry).
+   * **Ruins of St. Paul's & Mount Fortress (Fortaleza do Monte):** Macau's most famous landmark plus panoramic views of the city and Grand Lisboa skyline from the fort right beside it.
+   * **A-Ma Temple (Optional detour via bus/taxi):** UNESCO-listed 15th-century sea goddess temple at the southern tip of the peninsula.
+   * **Quick Pre-Bus Lunch / Tea Break:** Grab classic Macanese/Cantonese dim sum or Portuguese egg tarts (e.g., *Margaret's Café e Nata*, 5 mins from Grand Lisboa).
+   * **Guia Lighthouse (Alternative viewpoint):** Great 1–1.5 hr walk/cable car up Guia Hill if you want extra steps before the bus.
+6. **16:15 — Head to HZMB Departure Point:** Leave central Macau with plenty of buffer time for boarding and immigration.
+7. **17:00 — Bus Back to Hong Kong via HZMB:** Board the cross-border bus over the **Hong Kong–Zhuhai–Macau Bridge** back to Hong Kong.
+`;
+
+    // Application State
+    let rawMarkdown = DEFAULT_README_MD;
+    let parsedSections = [];
+    let currentIndex = 0;
+    let isFullView = false;
+
+    // DOM Elements
+    const sourceBadge = document.getElementById('sourceBadge');
+    const docMainTitle = document.getElementById('docMainTitle');
+    const dayTabsContainer = document.getElementById('dayTabsContainer');
+    const itineraryContentArea = document.getElementById('itineraryContentArea');
+    const singleDayHeaderStrip = document.getElementById('singleDayHeaderStrip');
+    const pageCounterBadge = document.getElementById('pageCounterBadge');
+    const bottomPagination = document.getElementById('bottomPagination');
+    const prevDayBtn = document.getElementById('prevDayBtn');
+    const nextDayBtn = document.getElementById('nextDayBtn');
+    const prevDayLabel = document.getElementById('prevDayLabel');
+    const nextDayLabel = document.getElementById('nextDayLabel');
+    const toggleFullViewBtn = document.getElementById('toggleFullViewBtn');
+    const viewModeLabel = document.getElementById('viewModeLabel');
+    const toggleEditorBtn = document.getElementById('toggleEditorBtn');
+    const editorDrawer = document.getElementById('editorDrawer');
+    const mdEditorTextarea = document.getElementById('mdEditorTextarea');
+    const mdFileInput = document.getElementById('mdFileInput');
+    const copyMdBtn = document.getElementById('copyMdBtn');
+    const downloadMdBtn = document.getElementById('downloadMdBtn');
+    const resetMdBtn = document.getElementById('resetMdBtn');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Configure Marked.js with GitHub Flavored Markdown
+    marked.setOptions({
+      gfm: true,
+      breaks: false
+    });
+
+    /**
+     * Show brief toast feedback notification
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Render Markdown to sanitized HTML and wrap tables for mobile scrolling
+     */
+    function renderMarkdownToSafeHtml(mdString) {
+      const rawHtml = marked.parse(mdString);
+      const cleanHtml = DOMPurify.sanitize(rawHtml);
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = cleanHtml;
+
+      tempDiv.querySelectorAll('table').forEach(table => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+
+      return tempDiv.innerHTML;
+    }
+
+    /**
+     * Build concise tab labels from Markdown ## headings
+     */
+    function buildShortTabLabel(headingText) {
+      const dayMatch = headingText.match(/^(Day\s*\d+)\s*[:\-–—]?\s*([A-Za-z]+,?\s*[A-Za-z]+\s*\d+)?/i);
+      if (dayMatch) {
+        const dayPart = dayMatch[1].replace(/\s+/, ' ');
+        const datePart = dayMatch[2] ? dayMatch[2].replace(/^[A-Za-z]+,\s*/, '') : '';
+        return datePart ? `${dayPart} (${datePart})` : dayPart;
+      }
+      if (/overview|essential|info|summary/i.test(headingText)) {
+        return 'Overview';
+      }
+      return headingText.length > 18 ? headingText.slice(0, 17) + '…' : headingText;
+    }
+
+    /**
+     * Split Markdown document by level-2 headings (`## `) into single-page sections
+     */
+    function parseMarkdownIntoPages(mdText) {
+      const lines = mdText.split(/\r?\n/);
+      let extractedDocTitle = 'Macau 2-Day Getaway (Dec 20 – Dec 21, 2026)';
+      const sections = [];
+      let currentTitle = null;
+      let currentBuffer = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        if (line.startsWith('# ') && sections.length === 0 && currentTitle === null) {
+          extractedDocTitle = line.replace(/^#\s+/, '').trim();
+          continue;
+        }
+
+        if (line.startsWith('## ')) {
+          if (currentTitle !== null) {
+            sections.push({
+              title: currentTitle,
+              markdown: `## ${currentTitle}\n\n${currentBuffer.join('\n').trim()}`
+            });
+          } else if (currentBuffer.join('').trim().length > 0) {
+            sections.push({
+              title: 'Trip Overview',
+              markdown: currentBuffer.join('\n').trim()
+            });
+          }
+          currentTitle = line.replace(/^##\s+/, '').trim();
+          currentBuffer = [];
+        } else {
+          currentBuffer.push(line);
+        }
+      }
+
+      if (currentTitle !== null) {
+        sections.push({
+          title: currentTitle,
+          markdown: `## ${currentTitle}\n\n${currentBuffer.join('\n').trim()}`
+        });
+      } else if (currentBuffer.join('').trim().length > 0) {
+        sections.push({
+          title: extractedDocTitle,
+          markdown: currentBuffer.join('\n').trim()
+        });
+      }
+
+      docMainTitle.textContent = extractedDocTitle;
+
+      parsedSections = sections.map((sec, idx) => ({
+        id: `page-${idx}`,
+        index: idx,
+        shortLabel: buildShortTabLabel(sec.title),
+        title: sec.title,
+        html: renderMarkdownToSafeHtml(sec.markdown)
+      }));
+
+      if (currentIndex >= parsedSections.length) {
+        currentIndex = 0;
+      }
+    }
+
+    /**
+     * Render navigation tabs and active page content
+     */
+    function renderUI() {
+      dayTabsContainer.innerHTML = '';
+      parsedSections.forEach((sec, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = !isFullView && idx === currentIndex;
+
+        btn.className = isActive
+          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-harbour-950 shadow-sm transition'
+          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-teal-100/80 hover:text-white hover:bg-white/10 transition';
+
+        btn.textContent = sec.shortLabel;
+        btn.title = sec.title;
+        btn.addEventListener('click', () => {
+          isFullView = false;
+          currentIndex = idx;
+          renderUI();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        dayTabsContainer.appendChild(btn);
+      });
+
+      if (parsedSections.length === 0) {
+        itineraryContentArea.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+            No Markdown sections found. Add headings starting with <code>## Day 1</code> to create pages.
+          </div>
+        `;
+        return;
+      }
+
+      if (isFullView) {
+        viewModeLabel.textContent = 'Single Day View';
+        singleDayHeaderStrip.classList.add('hidden');
+        bottomPagination.classList.add('hidden');
+
+        itineraryContentArea.innerHTML = parsedSections.map(sec => `
+          <section class="page-card bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8 md-body">
+            ${sec.html}
+          </section>
+        `).join('');
+      } else {
+        viewModeLabel.textContent = 'All Days View';
+        singleDayHeaderStrip.classList.remove('hidden');
+        bottomPagination.classList.remove('hidden');
+
+        const activeSection = parsedSections[currentIndex];
+        pageCounterBadge.textContent = `Page ${currentIndex + 1} of ${parsedSections.length} • ${activeSection.shortLabel}`;
+
+        itineraryContentArea.innerHTML = `
+          <section class="page-card bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8 md-body">
+            ${activeSection.html}
+          </section>
+        `;
+
+        prevDayBtn.disabled = currentIndex === 0;
+        nextDayBtn.disabled = currentIndex === parsedSections.length - 1;
+
+        prevDayLabel.textContent = currentIndex > 0
+          ? parsedSections[currentIndex - 1].shortLabel
+          : 'Start';
+
+        nextDayLabel.textContent = currentIndex < parsedSections.length - 1
+          ? parsedSections[currentIndex + 1].shortLabel
+          : 'End';
+      }
+    }
+
+    /**
+     * Apply Markdown text, sync editor textarea, and re-render
+     */
+    function applyMarkdown(mdContent, sourceLabel) {
+      rawMarkdown = mdContent;
+      mdEditorTextarea.value = mdContent;
+      if (sourceLabel) {
+        sourceBadge.textContent = sourceLabel;
+      }
+      parseMarkdownIntoPages(rawMarkdown);
+      renderUI();
+    }
+
+    /**
+     * Auto-fetch ./README.md when hosted, falling back cleanly to embedded itinerary
+     */
+    async function initItinerary() {
+      try {
+        if (window.location.protocol !== 'file:') {
+          const response = await fetch('./README.md', { cache: 'no-store' });
+          if (response.ok) {
+            const fetchedText = await response.text();
+            if (fetchedText && fetchedText.trim().length > 0) {
+              applyMarkdown(fetchedText, 'Loaded: ./README.md');
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to built-in default Markdown
+      }
+
+      applyMarkdown(DEFAULT_README_MD, 'Built-in README.md');
+    }
+
+    // Event Listeners
+    prevDayBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    nextDayBtn.addEventListener('click', () => {
+      if (currentIndex < parsedSections.length - 1) {
+        currentIndex++;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    toggleFullViewBtn.addEventListener('click', () => {
+      isFullView = !isFullView;
+      renderUI();
+    });
+
+    toggleEditorBtn.addEventListener('click', () => {
+      editorDrawer.classList.toggle('hidden');
+    });
+
+    mdEditorTextarea.addEventListener('input', (e) => {
+      applyMarkdown(e.target.value, 'Edited in Browser');
+    });
+
+    mdFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        applyMarkdown(event.target.result, `File: ${file.name}`);
+        currentIndex = 0;
+        isFullView = false;
+        renderUI();
+        showToast(`Loaded "${file.name}" successfully`);
+      };
+      reader.readAsText(file);
+    });
+
+    copyMdBtn.addEventListener('click', () => {
+      mdEditorTextarea.select();
+      mdEditorTextarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('README.md copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically—please copy from the text box.');
+      }
+    });
+
+    downloadMdBtn.addEventListener('click', () => {
+      const blob = new Blob([mdEditorTextarea.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'README.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded README.md');
+    });
+
+    resetMdBtn.addEventListener('click', () => {
+      applyMarkdown(DEFAULT_README_MD, 'Built-in README.md');
+      showToast('Reset to default Macau 2-day itinerary');
+    });
+
+    // Keyboard Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (isFullView || document.activeElement === mdEditorTextarea) return;
+      if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        currentIndex--;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.key === 'ArrowRight' && currentIndex < parsedSections.length - 1) {
+        currentIndex++;
+        renderUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Touch Swipe Navigation
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isFullView) return;
+      if (e.target.closest('.table-wrapper') || e.target.closest('nav') || e.target.closest('textarea')) {
+        return;
+      }
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+      if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        if (deltaX < 0 && currentIndex < parsedSections.length - 1) {
+          currentIndex++;
+          renderUI();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (deltaX > 0 && currentIndex > 0) {
+          currentIndex--;
+          renderUI();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', initItinerary);
+  </script>
+</body>
+</html>

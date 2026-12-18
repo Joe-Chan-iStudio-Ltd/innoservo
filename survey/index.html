@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Preference Selector (Part A &amp; Part B)</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-light: #eff6ff;
+      --primary-border: #93c5fd;
+      --success: #047857;
+      --success-light: #ecfdf5;
+      --border: #d1d5db;
+      --bg-muted: #f9fafb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --disabled-bg: #f3f4f6;
+      --disabled-text: #9ca3af;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f4f6;
+      color: var(--text-main);
+    }
+
+    .ls-class-widget {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .widget-header {
+      margin-bottom: 18px;
+    }
+
+    .widget-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .widget-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .rule-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Preference Tabs */
+    .pref-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pref-tab {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .pref-tab:hover {
+      border-color: var(--primary-border);
+    }
+
+    .pref-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .pref-tab.completed {
+      border-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .pref-tab-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pref-tab-value {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    .pref-tab.completed .pref-tab-value {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-nopref {
+      border-color: #6b7280;
+      color: #374151;
+    }
+
+    .btn-nopref.selected {
+      background: #374151;
+      color: #fff;
+      border-color: #374151;
+    }
+
+    /* Calendar Grid Table */
+    .calendar-scroll {
+      overflow-x: auto;
+    }
+
+    table.calendar-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 8px 8px;
+      min-width: 680px;
+    }
+
+    table.calendar-table th {
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    table.calendar-table th .cal-date {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    table.calendar-table th .cal-day {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #d1d5db;
+    }
+
+    .slot-cell {
+      padding: 0;
+      vertical-align: top;
+    }
+
+    .slot-btn {
+      width: 100%;
+      padding: 14px 10px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .slot-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .slot-btn.selected .slot-time,
+    .slot-btn.selected .slot-code {
+      color: #dbeafe;
+    }
+
+    .slot-btn:disabled {
+      background: var(--disabled-bg);
+      border-color: #e5e7eb;
+      color: var(--disabled-text);
+      cursor: not-allowed;
+    }
+
+    .slot-btn:disabled .slot-time,
+    .slot-btn:disabled .slot-code {
+      color: var(--disabled-text);
+    }
+
+    .slot-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .slot-time {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slot-code {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding: 8px;
+      vertical-align: middle;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Output Box (for LimeSurvey verification) */
+    .output-panel {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--bg-muted);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .output-panel strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .output-codes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .output-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="ls-class-widget" id="classWidget">
+  <div class="widget-header">
+    <h2>Select Your 3 Class Preferences</h2>
+    <p>Choose your preferred dates for <strong>Part A</strong> (14:00–15:30) and <strong>Part B</strong> (15:45–17:15). All Part A sessions are identical, and all Part B sessions are identical.</p>
+    <span class="rule-badge">Sequence Rule: You must select Part A first, then Part B on the same day or a later day.</span>
+  </div>
+
+  <!-- Preference Tabs -->
+  <div class="pref-tabs" id="prefTabs"></div>
+
+  <!-- Active Step Status -->
+  <div class="status-bar">
+    <span id="stepPrompt">Editing <strong>Preference 1</strong>: Please select a <strong>Part A</strong> date first.</span>
+    <div class="btn-group">
+      <button type="button" class="btn btn-nopref" id="noPrefBtn">No Preference</button>
+      <button type="button" class="btn" id="clearBtn">Clear This Preference</button>
+    </div>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div class="calendar-scroll">
+    <table class="calendar-table" aria-label="Class schedule calendar">
+      <thead>
+        <tr>
+          <th style="background:transparent; width:80px;"></th>
+          <th><span class="cal-date">Feb 4</span><span class="cal-day">Thursday · Class 1</span></th>
+          <th><span class="cal-date">Feb 12</span><span class="cal-day">Friday · Class 2</span></th>
+          <th><span class="cal-date">Feb 18</span><span class="cal-day">Thursday · Class 3</span></th>
+          <th><span class="cal-date">Feb 24</span><span class="cal-day">Wednesday · Class 4</span></th>
+          <th><span class="cal-date">Mar 1</span><span class="cal-day">Monday · Class 5</span></th>
+        </tr>
+      </thead>
+      <tbody id="calendarBody"></tbody>
+    </table>
+  </div>
+
+  <!-- LimeSurvey String Output Preview -->
+  <div class="output-panel">
+    <strong>Generated LimeSurvey String Output</strong>
+    <div class="output-codes" id="outputCodes"></div>
+    <!-- Hidden inputs for direct form / LimeSurvey capture -->
+    <input type="hidden" id="ls_pref1" name="pref1" value="" />
+    <input type="hidden" id="ls_pref2" name="pref2" value="" />
+    <input type="hidden" id="ls_pref3" name="pref3" value="" />
+    <input type="hidden" id="ls_combined" name="prefs_combined" value="" />
+  </div>
+</div>
+
+<script>
+  (function () {
+    const classes = [
+      { id: 1, date: "Feb 4", day: "Thu" },
+      { id: 2, date: "Feb 12", day: "Fri" },
+      { id: 3, date: "Feb 18", day: "Thu" },
+      { id: 4, date: "Feb 24", day: "Wed" },
+      { id: 5, date: "Mar 1", day: "Mon" }
+    ];
+
+    // State for 3 preferences
+    const prefs = [
+      { partA: null, partB: null, noPref: false },
+      { partA: null, partB: null, noPref: false },
+      { partA: null, partB: null, noPref: false }
+    ];
+
+    let activeIndex = 0;
+
+    const prefTabsEl = document.getElementById("prefTabs");
+    const calendarBodyEl = document.getElementById("calendarBody");
+    const stepPromptEl = document.getElementById("stepPrompt");
+    const noPrefBtn = document.getElementById("noPrefBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const outputCodesEl = document.getElementById("outputCodes");
+
+    function getPrefCode(pref) {
+      if (pref.noPref) return "NO_PREF";
+      if (pref.partA && pref.partB) return `${pref.partA}A${pref.partB}B`;
+      if (pref.partA && !pref.partB) return `${pref.partA}A...`;
+      return "";
+    }
+
+    function renderTabs() {
+      prefTabsEl.innerHTML = "";
+      prefs.forEach((pref, idx) => {
+        const code = getPrefCode(pref);
+        const isComplete = pref.noPref || (pref.partA && pref.partB);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pref-tab ${idx === activeIndex ? "active" : ""} ${isComplete ? "completed" : ""}`;
+        btn.innerHTML = `
+          <div class="pref-tab-title">
+            <span>Preference ${idx + 1}</span>
+            <span>${isComplete ? "✓ Ready" : "Incomplete"}</span>
+          </div>
+          <div class="pref-tab-value">${code || "Not selected yet"}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeIndex = idx;
+          render();
+        });
+        prefTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCalendar() {
+      const current = prefs[activeIndex];
+      calendarBodyEl.innerHTML = "";
+
+      // Build Part A row and Part B row
+      ["A", "B"].forEach((part) => {
+        const tr = document.createElement("tr");
+        const labelTd = document.createElement("td");
+        labelTd.className = "row-label";
+        labelTd.innerHTML = `Part ${part}<br><span style="font-weight:400;color:#6b7280;font-size:0.75rem;">${part === "A" ? "14:00–15:30" : "15:45–17:15"}</span>`;
+        tr.appendChild(labelTd);
+
+        classes.forEach((cls) => {
+          const td = document.createElement("td");
+          td.className = "slot-cell";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+
+          const isSelected = (part === "A" && current.partA === cls.id) || (part === "B" && current.partB === cls.id);
+
+          // Sequence rule:
+          // - Part A is always selectable (unless user changes Part A, which resets an invalid Part B).
+          // - Part B is disabled until Part A is selected, and disabled for any class earlier than Part A.
+          let isDisabled = false;
+          if (part === "B") {
+            if (current.noPref || current.partA === null || cls.id < current.partA) {
+              isDisabled = true;
+            }
+          }
+
+          if (isSelected) btn.classList.add("selected");
+          btn.disabled = isDisabled;
+
+          btn.innerHTML = `
+            <span class="slot-label">Part ${part}</span>
+            <span class="slot-time">${part === "A" ? "14:00–15:30" : "15:45–17:15"}</span>
+            <span class="slot-code">Class ${cls.id} (${cls.id}${part})</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            current.noPref = false;
+            if (part === "A") {
+              current.partA = cls.id;
+              // Reset Part B if it is now earlier than the newly chosen Part A
+              if (current.partB !== null && current.partB < cls.id) {
+                current.partB = null;
+              }
+            } else {
+              current.partB = cls.id;
+            }
+            render();
+          });
+
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        calendarBodyEl.appendChild(tr);
+      });
+    }
+
+    function renderStatus() {
+      const current = prefs[activeIndex];
+      noPrefBtn.classList.toggle("selected", current.noPref);
+
+      if (current.noPref) {
+        stepPromptEl.innerHTML = `Editing <strong>Preference ${activeIndex + 1}</strong>: Set to <strong>No Preference (NO_PREF)</strong>.`;
+      } else if (current.partA === null) {
+        stepPromptEl.innerHTML = `Editing <strong>Preference ${activeIndex + 1}</strong>: Step 1 — Please select a <strong>Part A</strong> date first.`;
+      } else if (current.partB === null) {
+        stepPromptEl.innerHTML = `Editing <strong>Preference ${activeIndex + 1}</strong>: Step 2 — Part A is <strong>Class ${current.partA}</strong>. Now select a <strong>Part B</strong> date (Class ${current.partA}–5).`;
+      } else {
+        stepPromptEl.innerHTML = `Editing <strong>Preference ${activeIndex + 1}</strong>: Complete! Selected <strong>${current.partA}A${current.partB}B</strong>.`;
+      }
+    }
+
+    function syncToLimeSurvey() {
+      const p1 = getPrefCode(prefs[0]);
+      const p2 = getPrefCode(prefs[1]);
+      const p3 = getPrefCode(prefs[2]);
+      const combined = [p1, p2, p3].filter(Boolean).join(",");
+
+      document.getElementById("ls_pref1").value = p1;
+      document.getElementById("ls_pref2").value = p2;
+      document.getElementById("ls_pref3").value = p3;
+      document.getElementById("ls_combined").value = combined;
+
+      outputCodesEl.innerHTML = `
+        <span class="output-chip">Pref 1: <strong>${p1 || "—"}</strong></span>
+        <span class="output-chip">Pref 2: <strong>${p2 || "—"}</strong></span>
+        <span class="output-chip">Pref 3: <strong>${p3 || "—"}</strong></span>
+        <span class="output-chip">Combined: <strong>${combined || "—"}</strong></span>
+      `;
+
+      // Optional: If embedding directly inside a LimeSurvey question,
+      // replace 'answer123456X1X1' with your actual LimeSurvey text input ID:
+      // const lsInput = document.getElementById('answer123456X1X1');
+      // if (lsInput) {
+      //   lsInput.value = combined;
+      //   lsInput.dispatchEvent(new Event('change', { bubbles: true }));
+      // }
+    }
+
+    noPrefBtn.addEventListener("click", () => {
+      const current = prefs[activeIndex];
+      current.noPref = !current.noPref;
+      if (current.noPref) {
+        current.partA = null;
+        current.partB = null;
+      }
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      prefs[activeIndex] = { partA: null, partB: null, noPref: false };
+      render();
+    });
+
+    function render() {
+      renderTabs();
+      renderStatus();
+      renderCalendar();
+      syncToLimeSurvey();
+    }
+
+    render();
+  })();
+</script>
+
+</body>
+</html>
